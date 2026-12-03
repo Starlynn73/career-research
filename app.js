@@ -1,15 +1,70 @@
-const jobs = [
-{id:'pal-intern',type:'intern',track:'FDE',company:'Palantir',title:'Forward Deployed Software Engineer Intern — Commercial',location:'New York, NY · On-site',summary:'Work with customers to build technical solutions to business problems.',fit:'Check graduation date: December 2027 or Spring 2028. Engineering degree and coding proficiency requested.',pay:'Published estimate: $10,000/month',skills:['Python / Java / TypeScript','Problem solving','Customer collaboration'],url:'https://jobs.lever.co/palantir/4d29249a-d7e8-4c39-880d-3b35d7b2f6f6'},
-{id:'pal-year',type:'intern',track:'FDE',company:'Palantir',title:'Year at Palantir — FDE Internship, USG',location:'New York, NY / Washington, DC · On-site',summary:'Build software and apply AI to customer problems in a longer-form internship pathway.',fit:'Open to juniors as well as other college years. Engineering studies, coding, and hands-on AI experience requested. Clearance or eligibility and willingness to obtain one required.',pay:'Published range: $5,900–$10,500/month',skills:['Programming','Applied AI','Technical communication'],url:'https://jobs.lever.co/palantir/5c7bb70c-83ea-43e7-8055-0c8f319f4333'},
-{id:'langan',type:'intern',track:'Cybersecurity',company:'Langan',title:'Cyber Security Intern / Co-op',location:'Parsippany, NJ · Spring & Summer 2027',summary:'Research security tools, help monitor threats, and support security awareness and compliance work.',fit:'Strong student fit: actively pursuing a four-year or advanced degree in cybersecurity, CS, IT, or a related field.',pay:'See employer posting for compensation',skills:['Security monitoring','Documentation','Security awareness'],url:'https://job-boards.greenhouse.io/langanengineeringandenvironmentalservicesllc/jobs/4451342009'},
-{id:'appian',type:'intern',track:'Cybersecurity',company:'Appian',title:'Information Security Engineer Intern',location:'McLean, VA · On-site, 5 days/week',summary:'Support security monitoring, automated reviews, and cloud risk assessments during Summer 2027.',fit:'Strong student fit: related technical degree; must return to school afterward. Requires 40 hours/week for the 10-week program.',pay:'See employer posting for compensation',skills:['Cloud security','Risk assessment','Automation'],url:'https://job-boards.greenhouse.io/appian/jobs/8088496'},
-{id:'tevora',type:'intern',track:'Cybersecurity',company:'Tevora',title:'Cybersecurity Internship — Threat',location:'Irvine, CA / Fairfax, VA · Summer 2027 · On-site',summary:'Learn penetration testing through labs, shadowing, reporting, and supervised client work.',fit:'Strong student fit: currently enrolled at a four-year university or degree/military equivalent. U.S. work eligibility required.',pay:'Published pay: $27/hour',skills:['Networking','Technical writing','Penetration testing'],url:'https://jobs.lever.co/tevora/5acd8859-ba7f-4996-9503-13a231376758'},
-{id:'astera',type:'intern',track:'Cybersecurity',company:'Astera Labs',title:'CyberSecurity Engineer Intern',location:'San Jose, CA · U.S. internship',summary:'Help triage alerts, review vulnerabilities and access, and document incident-response work.',fit:'Strong student fit: pursuing a relevant technical degree. Security coursework, projects, or labs are helpful.',pay:'Published range: $35–$55/hour; $500/week housing/relocation stipend',skills:['Security logs','Access management','Incident response'],url:'https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4743021005'},
-{id:'pal-grad',type:'full',track:'FDE',company:'Palantir',title:'Forward Deployed Software Engineer — New Grad, Commercial',location:'New York, NY · Hybrid',summary:'Build customer-specific applications and production workflows. Expect customer-facing ownership and potential travel.',fit:'Future planning: must graduate December 2026 or Spring 2027. Engineering degree and programming proficiency requested; 25–50% travel varies by team.',pay:'See employer posting for compensation',skills:['Programming','Application development','Stakeholder communication'],url:'https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728'},
-{id:'anduril',type:'full',track:'Cybersecurity',company:'Anduril Industries',title:'2027 New Grad Information Security Engineer',location:'Costa Mesa, CA · Full-time start in 2027',summary:'Help harden systems, secure cloud environments, automate settings, and resolve security scan findings.',fit:'Future planning: pursuing or recently completed a relevant degree and able to start full-time in 2027. U.S. Person required; clearance eligibility may apply.',pay:'See employer posting for compensation',skills:['Windows / Linux','AWS / Azure','Ansible / scripting'],url:'https://job-boards.greenhouse.io/andurilindustries/jobs/5270839007'}
-];
-let saved;try{saved=new Set(JSON.parse(localStorage.getItem('career-fieldnotes-saved')||'[]'));}catch{saved=new Set();}
-const search=document.querySelector('#search'),track=document.querySelector('#track'),savedOnly=document.querySelector('#savedOnly');
-function card(j){return `<article class="card"><div class="card-top"><span class="tag ${j.track==='Cybersecurity'?'cyber':''}">${j.track}</span><button class="save" data-id="${j.id}" aria-label="${saved.has(j.id)?'Unsave':'Save'} ${j.company} ${j.title}" aria-pressed="${saved.has(j.id)}">${saved.has(j.id)?'Saved ✓':'Save +'}</button></div><p class="company">${j.company}</p><h3>${j.title}</h3><p class="location">${j.location}</p><p class="summary">${j.summary}</p><p class="fit">${j.fit}</p><p class="location">${j.pay}</p><div class="tags">${j.skills.map(s=>`<span>${s}</span>`).join('')}</div><a class="apply" href="${j.url}" target="_blank" rel="noopener noreferrer">View posting & apply ↗</a></article>`;}
-function render(){const q=search.value.trim().toLowerCase();const filtered=jobs.filter(j=>(track.value==='all'||j.track===track.value)&&(!savedOnly.checked||saved.has(j.id))&&Object.values(j).flat().join(' ').toLowerCase().includes(q));for(const [type,target]of [['intern','internList'],['full','fullList']]){const rows=filtered.filter(j=>j.type===type);document.getElementById(target).innerHTML=rows.length?rows.map(card).join(''):'<p class="empty">No matching roles. Try another search or career path.</p>';}document.querySelector('#count').textContent=`${filtered.length} opportunities`;}
-search.addEventListener('input',render);track.addEventListener('change',render);savedOnly.addEventListener('change',render);document.addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('career-fieldnotes-saved',JSON.stringify([...saved]));}catch{}render();});render();
+(() => {
+  const cards=[...document.querySelectorAll('.role-card')];
+  const search=document.querySelector('#search');
+  const track=document.querySelector('#track');
+  const verification=document.querySelector('#verification');
+  const savedOnly=document.querySelector('#savedOnly');
+  const key='career-fieldnotes-saved';
+  const validIds=new Set(cards.map(c=>c.dataset.id));
+  let saved=new Set(), persistent=true;
+  try {
+    const parsed=JSON.parse(localStorage.getItem(key)||'[]');
+    if(Array.isArray(parsed))saved=new Set(parsed.filter(id=>typeof id==='string'&&validIds.has(id)));
+  } catch { persistent=false; }
+  const normalize=s=>String(s).toLocaleLowerCase().replaceAll(/\s+/g,' ').trim();
+  function filter(){
+    const q=normalize(search.value);
+    let count=0,interns=0,full=0;
+    for(const card of cards){
+      const match=(!q||normalize(card.dataset.search).includes(q))&&
+        (track.value==='all'||card.dataset.track===track.value)&&
+        (verification.value==='all'||card.dataset.verification===verification.value)&&
+        (!savedOnly.checked||saved.has(card.dataset.id));
+      card.hidden=!match;
+      if(match){count++;if(card.dataset.type==='intern')interns++;else full++;}
+    }
+    document.querySelector('#count').textContent=count+' of '+cards.length+' roles shown / '+saved.size+' saved';
+    document.querySelector('#intern-empty').hidden=interns!==0;
+    document.querySelector('#full-empty').hidden=full!==0;
+  }
+  function updateButton(button){
+    const id=button.dataset.save,on=saved.has(id);
+    const card=cards.find(c=>c.dataset.id===id);
+    button.hidden=false;
+    button.textContent=on?'Saved':'Save';
+    button.setAttribute('aria-pressed',String(on));
+    button.setAttribute('aria-label',(on?'Unsave ':'Save ')+card.querySelector('.company').textContent+' '+card.querySelector('h4').textContent);
+  }
+  const buttons=[...document.querySelectorAll('[data-save]')];
+  for(const button of buttons){
+    updateButton(button);
+    button.addEventListener('click',()=>{
+      const id=button.dataset.save;
+      if(saved.has(id))saved.delete(id);else saved.add(id);
+      try{localStorage.setItem(key,JSON.stringify([...saved]));}
+      catch{persistent=false;}
+      if(!persistent)document.querySelector('#save-note').textContent='Saving is available for this visit only because browser storage is unavailable.';
+      updateButton(button);
+      filter();
+    });
+  }
+  function reset(){search.value='';track.value='all';verification.value='all';savedOnly.checked=false;filter();}
+  search.addEventListener('input',filter);
+  track.addEventListener('change',filter);
+  verification.addEventListener('change',filter);
+  savedOnly.addEventListener('change',filter);
+  document.querySelector('#reset').addEventListener('click',()=>{reset();search.focus();});
+  function revealHash(){
+    const id=decodeURIComponent(location.hash.slice(1));
+    const card=cards.find(c=>c.id===id);
+    if(!card)return;
+    reset();
+    card.querySelector('details').open=true;
+    card.scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange',revealHash);
+  if(!persistent)document.querySelector('#save-note').textContent='Browser storage is unavailable. Saved roles will last for this visit only.';
+  document.querySelector('#filters').hidden=false;
+  filter();revealHash();
+})();
+

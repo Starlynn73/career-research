@@ -15,17 +15,20 @@
     "url": "https://www.coinbase.com/careers/positions/8175510",
     "evidence": "Employer-indexed description; direct page could not be opened. Live application acceptance unconfirmed.",
     "tasks": [
-      "Scope a project with HR users.",
-      "Build applications, API integrations and AI workflows.",
-      "Test the solution and measure results."
+      "Identify project requirements with HR teams.",
+      "Develop applications, API integrations, and AI workflows.",
+      "Test solutions and evaluate their effectiveness."
     ],
-    "required": "Technical degree or equivalent engineering experience; demonstrated software delivery and hands-on AI workflow experience.",
-    "preferred": "No separate preferred-qualification list in the reviewed description.",
-    "eligibility": "Graduation window not stated. Confirm whether BIS or equivalent project experience qualifies.",
+    "required": "Technical degree or equivalent engineering experience; demonstrated software development and delivery experience; practical experience working with AI workflows.",
+    "preferred": "No separate preferred qualifications were stated in the reviewed description.",
+    "eligibility": "The graduation window was not stated. Acceptance of a Business Information Systems degree or equivalent project experience requires employer confirmation.",
     "deadline": "Not stated in reviewed description.",
     "coding": "Substantial software development.",
-    "fit": "Project-based option; prepare a working application and explain the engineering choices.",
-    "support": "Software delivery, AI oversight and internal-customer work."
+    "fit": "This opportunity demonstrates how Forward Deployed Engineering can support internal business operations. It also highlights the importance of developing practical software projects that demonstrate technical skills and business problem-solving.",
+    "support": "Software delivery, AI oversight and internal-customer work.",
+    "overview": "This internship focuses on developing technical solutions that support Coinbase's human resources operations. The position combines software development, AI technologies, and collaboration with internal users to improve organizational workflows.",
+    "reviewed": "2026-12-02",
+    "recheckNote": "Original dated research retained; current application availability not independently confirmed during implementation."
   },
   {
     "id": "pal-intern",
@@ -43,17 +46,20 @@
     "url": "https://jobs.lever.co/palantir/4d29249a-d7e8-4c39-880d-3b35d7b2f6f6",
     "evidence": "Employer-indexed role description; direct page unavailable. Application availability is unconfirmed.",
     "tasks": [
-      "Design customer-specific software.",
-      "Work with data and AI workflows.",
-      "Collaborate with users and technical teams."
+      "Develop software based on customer requirements.",
+      "Work with data and AI-powered applications.",
+      "Collaborate with users and engineering teams."
     ],
-    "required": "Engineering degree and proficiency in a programming language.",
-    "preferred": "Listed fields include computer science, engineering, mathematics, physics and data science.",
-    "eligibility": "December 2027 or spring 2028 graduates. Travel of 25–50% may be expected; BIS acceptance is unconfirmed.",
+    "required": "Engineering degree background; proficiency in a programming language; ability to contribute to technical software development.",
+    "preferred": "The reviewed description identifies technical fields such as computer science, engineering, mathematics, physics, and data science. A separate preferred-qualification list was not confirmed.",
+    "eligibility": "Candidates are expected to graduate in December 2027 or spring 2028. Travel may account for 25–50% of the role. Acceptance of a Business Information Systems degree remains unconfirmed.",
     "deadline": "Not stated in reviewed description.",
     "coding": "Strong programming ability requested.",
-    "fit": "Graduation timing aligns with May 2028; degree fit and technical preparation need confirmation.",
-    "support": "Programming, customer work and graduation timing."
+    "fit": "This opportunity highlights the importance of strong programming skills in Forward Deployed Engineering. Understanding business requirements is valuable, but candidates must also demonstrate the ability to develop technical solutions.",
+    "support": "Programming, customer work and graduation timing.",
+    "overview": "This internship focuses on developing software solutions that address specific customer needs. The position combines programming, data analysis, AI workflows, and collaboration with customers and technical teams.",
+    "reviewed": "2026-12-02",
+    "recheckNote": "Original dated research retained; current application availability not independently confirmed during implementation."
   },
   {
     "id": "walmart",
@@ -71,17 +77,20 @@
     "url": "https://careers.walmart.com/us/en/jobs/R-2630025",
     "evidence": "Employer page and Apply now label were readable; application submission was not tested.",
     "tasks": [
-      "Analyze security alerts.",
-      "Document investigation steps.",
-      "Review security weaknesses; duties depend on placement."
+      "Investigate alerts and potential security weaknesses.",
+      "Assist with security testing and incident documentation.",
+      "Support security infrastructure and risk-reduction activities. Responsibilities depend on the assigned cybersecurity team."
     ],
-    "required": "Current bachelor’s student; graduation December 2027–August 2028; 0–2 years relevant full-time experience, excluding internships and research.",
-    "preferred": "Desired majors include CIS and other relevant majors.",
-    "eligibility": "May 2028 fits the date window. Confirm BIS acceptance; a particular security placement is not guaranteed.",
+    "required": "Current enrollment in a bachelor's degree program; expected graduation between December 2027 and August 2028; no more than two years of relevant full-time experience, excluding internships and research.",
+    "preferred": "Relevant academic backgrounds include cybersecurity, computer science, computer information systems, and information assurance.",
+    "eligibility": "A May 2028 graduation falls within the stated window. Business Information Systems degree acceptance and specific team placement require confirmation. Housing and relocation assistance are available to qualifying interns living outside the specified 50-mile radius.",
     "deadline": "Not stated.",
     "coding": "Varies by assigned security discipline.",
-    "fit": "Explore investigation-oriented placements while checking the specific team’s technical expectations.",
-    "support": "Graduation eligibility and possible security placements."
+    "fit": "Walmart's internship demonstrates the variety of specializations available within cybersecurity. It provides a useful opportunity to research different security disciplines before deciding which area to pursue.",
+    "support": "Graduation eligibility and possible security placements.",
+    "overview": "This internship introduces students to enterprise cybersecurity through potential assignments in areas such as threat intelligence, application security, network protection, and security operations.",
+    "reviewed": "2026-12-02",
+    "recheckNote": "Original dated research retained; current application availability not independently confirmed during implementation."
   },
   {
     "id": "langan",
@@ -99,17 +108,20 @@
     "url": "https://job-boards.greenhouse.io/langanengineeringandenvironmentalservicesllc/jobs/4451342009",
     "evidence": "Employer description and application form were readable.",
     "tasks": [
-      "Research security tools.",
-      "Monitor threats and review controls.",
-      "Support policies and security awareness."
+      "Research security technologies and evaluate existing protections.",
+      "Monitor threats and assist with mitigation.",
+      "Support compliance reviews, security policies, and employee training."
     ],
-    "required": "Relevant four-year or advanced degree in progress; cybersecurity-platform participation, Office proficiency and communication skills.",
-    "preferred": "Junior/senior or master’s student; GPA 3.0+ and listed certifications preferred, not required.",
-    "eligibility": "Confirm BIS fit and semester availability. No housing or relocation assistance.",
+    "required": "Enrollment in a relevant undergraduate or advanced degree program; participation in cybersecurity learning platforms; interest or experience in offensive security; Microsoft Office proficiency, communication, and organizational skills.",
+    "preferred": "Junior, senior, or master's student standing; GPA of 3.0 or higher; relevant security certifications, such as BTL1, eJPT, eCPPT, AZ-900, or AZ-500. Certifications are preferred rather than mandatory.",
+    "eligibility": "Candidates must be available for at least 25 hours per week during the semester. Housing and relocation assistance are not provided. Business Information Systems degree acceptance requires confirmation.",
     "deadline": "Not stated.",
     "coding": "No named programming language required in reviewed qualifications.",
-    "fit": "A New Jersey option; assess the semester-hour commitment before applying.",
-    "support": "Student preference, schedule and security-awareness work."
+    "fit": "This opportunity highlights the connection between cybersecurity and organizational policies. It also demonstrates how independent learning through cybersecurity platforms can support internship preparation.",
+    "support": "Student preference, schedule and security-awareness work.",
+    "overview": "This internship provides experience supporting cybersecurity projects within an engineering and environmental consulting organization. Its responsibilities combine security research, organizational policies, and technical risk management.",
+    "reviewed": "2026-12-02",
+    "recheckNote": "Original dated research retained; current application availability not independently confirmed during implementation."
   },
   {
     "id": "appian",
@@ -127,17 +139,20 @@
     "url": "https://job-boards.greenhouse.io/appian/jobs/8088496",
     "evidence": "Employer description and application form were readable.",
     "tasks": [
-      "Monitor security controls.",
-      "Automate security reviews.",
-      "Assess cloud risks and communicate recommendations."
+      "Monitor security controls and compliance.",
+      "Help automate security assessments.",
+      "Evaluate cloud vulnerabilities and communicate recommendations."
     ],
-    "required": "Relevant bachelor’s/master’s enrollment, including Information Systems; return to school afterward; AI/LLM fluency.",
-    "preferred": "Technical internship experience or significant personal/academic projects.",
-    "eligibility": "Confirm BIS fit and availability. New employment-authorization sponsorship is not offered.",
+    "required": "Enrollment in a relevant bachelor's or master's program, including Information Systems; strong academic performance; demonstrated practical understanding of AI and large language models; availability for the full internship schedule.",
+    "preferred": "Previous technical internship experience or substantial personal or academic technology projects.",
+    "eligibility": "Candidates must return to school after the internship and commit to 40 hours per week, with five days per week in the office. New employment-authorization sponsorship is not offered. Application reviews began in August 2026; this is not a closing deadline.",
     "deadline": "No closing date stated; August 2026 review start is not a deadline.",
     "coding": "Automation and practical AI work expected.",
-    "fit": "Requires evidence beyond interest: prepare a documented technical project.",
-    "support": "Cloud risk, automation and internship commitment."
+    "fit": "Appian demonstrates how cybersecurity increasingly incorporates automation, AI, and cloud technologies. The opportunity also highlights the value of developing a portfolio of technical projects alongside academic coursework.",
+    "support": "Cloud risk, automation and internship commitment.",
+    "overview": "This internship focuses on protecting enterprise cloud environments, evaluating security risks, and improving security processes through automation.",
+    "reviewed": "2026-12-02",
+    "recheckNote": "Original dated research retained; current application availability not independently confirmed during implementation."
   },
   {
     "id": "astera",
@@ -155,17 +170,21 @@
     "url": "https://job-boards.greenhouse.io/asteraearlycareer2027/jobs/4743021005",
     "evidence": "Employer description and application form were readable.",
     "tasks": [
-      "Triage alerts and review logs.",
-      "Assist vulnerability scans and access reviews.",
-      "Document incidents and remediation."
+      "Review alerts and system logs.",
+      "Assist with vulnerability assessments and access reviews.",
+      "Record security findings and support remediation activities.",
+      "Complete an internship project and present its results."
     ],
-    "required": "Relevant degree in progress, including Information Systems; security fundamentals, analysis, accurate records and communication.",
-    "preferred": "Related coursework, projects or labs are helpful.",
-    "eligibility": "No graduation window stated. Confirm BIS acceptance and internship dates.",
+    "required": "Enrollment in a relevant bachelor's, master's, or doctoral degree program, including Information Systems; foundational knowledge of information security; analytical, documentation, and communication skills; ability to follow security procedures and escalate issues appropriately.",
+    "preferred": "Relevant coursework, technical projects, cybersecurity labs, research, or previous experience are helpful but not presented as mandatory.",
+    "eligibility": "No specific graduation window was stated. Exact internship dates and individual degree eligibility require employer confirmation.",
     "deadline": "Not stated.",
     "coding": "No named language required in reviewed qualifications.",
-    "fit": "A useful operations-focused comparison; document a lab investigation as preparation.",
-    "support": "Security monitoring, access reviews and incident records."
+    "fit": "Astera Labs provides a useful example of operational cybersecurity responsibilities. The position demonstrates the importance of investigation, accurate documentation, and practical security knowledge alongside technical problem-solving.",
+    "support": "Security monitoring, access reviews and incident records.",
+    "overview": "This internship introduces students to information security operations, including vulnerability management, access controls, and incident response within a technology organization.",
+    "reviewed": "2026-12-02",
+    "recheckNote": "Original dated research retained; current application availability not independently confirmed during implementation."
   },
   {
     "id": "pal-grad",

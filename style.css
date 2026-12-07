@@ -104,3 +104,17 @@ html{scroll-padding-top:185px}
 .journal-main .role-card{padding:16px}
 #research-nav a,#context-nav a{padding:8px 5px;font-size:12px}
 }
+
+/* Category views: keep both navigation rails anchored to the viewport. */
+.journal-paged .journal-layout{min-height:calc(100dvh - 95px)}
+@media(min-width:1051px){
+.journal-paged .journal-layout{--rail-gap:clamp(16px,2vw,34px);--left-rail:clamp(175px,15vw,215px);--right-rail:clamp(150px,14vw,205px);grid-template-columns:var(--left-rail) minmax(0,850px) var(--right-rail);gap:var(--rail-gap)}
+.journal-paged .journal-left,.journal-paged .journal-right{position:fixed;top:95px;margin-top:0;max-height:calc(100dvh - 115px);z-index:8;background:var(--paper)}
+.journal-paged .journal-left{left:max(2vw,calc((100vw - 1440px)/2));width:var(--left-rail)}
+.journal-paged .journal-right{right:max(2vw,calc((100vw - 1440px)/2));width:var(--right-rail)}
+.journal-paged .journal-menu:not([open])>nav,.journal-paged .journal-toc:not([open])>nav{display:flex}
+}
+@media(max-width:1050px){.journal-paged .journal-left,.journal-paged .journal-right{align-self:start;position:sticky;top:78px;z-index:9}}
+
+/* Keep contextual links above the reading column and visibly interactive. */
+.journal-paged .journal-right{z-index:25;pointer-events:auto}.journal-paged #context-nav,.journal-paged #context-nav a{pointer-events:auto;position:relative}.journal-paged #context-nav a{cursor:pointer}.journal-paged #context-nav a:hover,.journal-paged #context-nav a:focus-visible{background:var(--light);text-decoration:underline}.journal-paged #context-nav a[aria-current]{background:var(--ink);color:var(--paper);border-left-color:#A47C48}.journal-paged .journal-main{position:relative;z-index:0}

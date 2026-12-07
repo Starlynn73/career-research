@@ -1,83 +1,78 @@
 (() => {
-  const cards=[...document.querySelectorAll('.role-card')];
-  const search=document.querySelector('#search');
-  const track=document.querySelector('#track');
-  const verification=document.querySelector('#verification');
-  const savedOnly=document.querySelector('#savedOnly');
-  const key='career-research-preview-saved-v1';
-  const validIds=new Set(cards.map(c=>c.dataset.id));
-  let saved=new Set(), persistent=true;
-  try {
-    const parsed=JSON.parse(localStorage.getItem(key)||'[]');
-    if(Array.isArray(parsed))saved=new Set(parsed.filter(id=>typeof id==='string'&&validIds.has(id)));
-  } catch { persistent=false; }
-  const normalize=s=>String(s).toLocaleLowerCase().replaceAll(/\s+/g,' ').trim();
-  function filter(){
-    const q=normalize(search.value);
-    let count=0,interns=0,full=0;
-    for(const card of cards){
-      const match=(!q||normalize(card.dataset.search).includes(q))&&
-        (track.value==='all'||card.dataset.track===track.value)&&
-        (verification.value==='all'||card.dataset.verification===verification.value)&&
-        (!savedOnly.checked||saved.has(card.dataset.id));
-      card.hidden=!match;
-      if(match){count++;if(card.dataset.type==='intern')interns++;else full++;}
+  const primary = document.querySelector('#research-nav');
+  const context = document.querySelector('#context-nav');
+  const menu = document.querySelector('.journal-menu');
+  const toc = document.querySelector('.journal-toc');
+  const mobile = matchMedia('(max-width: 1050px)');
+  const sections = [
+    ['overview-title', [['page-title','Introduction'],['scope-title','Research scope'],['overview-title','Research overview']]],
+    ['paths', [['career-01','Forward Deployed Engineering'],['career-02','Cybersecurity']]],
+    ['internships', [['role-coinbase','Coinbase'],['role-pal-intern','Palantir'],['role-walmart','Walmart'],['role-langan','Langan'],['role-appian','Appian'],['role-astera','Astera Labs']]],
+    ['fulltime', [['role-pal-grad','Palantir'],['role-anduril','Anduril Industries']]],
+    ['comparison', [['compare-table','Career comparison table'],['compare-findings','Understanding the findings'],['compare-limitations','Research limitations']]],
+    ['skills', [['skills-fde','Forward Deployed Engineering'],['skills-cyber','Cybersecurity'],['skills-professional','Professional skills'],['skills-academic','Academic foundation'],['skills-development','Technical development'],['skills-resources','Learning resources'],['skills-plan','Preparation plan']]],
+    ['direction', [['direction-academic','Academic background'],['direction-learning','What I have learned'],['direction-education','Education and career'],['direction-portfolio','Professional portfolio'],['direction-ahead','Looking ahead']]],
+    ['sources', [['sources-employers','Employer sources'],['sources-availability','Source availability'],['sources-method','Research methodology'],['sources-resources','Supporting resources'],['sources-ai','AI assistance and verification'],['sources-docs','Project documentation']]]
+  ];
+  let current = '', scheduled = false;
+  function mark(nav, id) {
+    for (const link of nav.querySelectorAll('a')) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
     }
-    document.querySelector('#count').textContent=count+' of '+cards.length+' roles shown / '+saved.size+' saved';
-    document.querySelector('#intern-empty').hidden=interns!==0;
-    for(const group of document.querySelectorAll('[data-intern-group]'))group.hidden=![...group.querySelectorAll('.role-card')].some(card=>!card.hidden);
-    document.querySelector('#full-empty').hidden=full!==0;
   }
-  function updateButton(button){
-    const id=button.dataset.save,on=saved.has(id);
-    const card=cards.find(c=>c.dataset.id===id);
-    button.hidden=false;
-    button.textContent=on?'Saved':'Save';
-    button.setAttribute('aria-pressed',String(on));
-    button.setAttribute('aria-label',(on?'Unsave ':'Save ')+card.querySelector('.company').textContent+' '+card.querySelector('h4').textContent);
+  function update() {
+    scheduled = false;
+    const header = document.querySelector('.site-header');
+    const line = header.getBoundingClientRect().bottom + 48;
+    let index = 0;
+    sections.forEach(([id], i) => {
+      if (document.getElementById(id).getBoundingClientRect().top <= line) index = i;
+    });
+    const [id, entries] = sections[index];
+    if (current !== id) {
+      current = id;
+      mark(primary,id);
+      context.replaceChildren(...entries.map(([target,label]) => {
+        const a = document.createElement('a');
+        a.href = '#' + target;
+        a.textContent = label;
+        return a;
+      }));
+    }
+    let active = entries[0][0];
+    for (const [target] of entries) {
+      if (document.getElementById(target).getBoundingClientRect().top <= line) active = target;
+    }
+    mark(context,active);
   }
-  const buttons=[...document.querySelectorAll('[data-save]')];
-  for(const button of buttons){
-    updateButton(button);
-    button.addEventListener('click',()=>{
-      const id=button.dataset.save;
-      if(saved.has(id))saved.delete(id);else saved.add(id);
-      try{localStorage.setItem(key,JSON.stringify([...saved]));}
-      catch{persistent=false;}
-      if(!persistent)document.querySelector('#save-note').textContent='Saving is available for this visit only because browser storage is unavailable.';
-      updateButton(button);
-      filter();
+  function schedule() {
+    if (!scheduled) { scheduled = true; requestAnimationFrame(update); }
+  }
+  function responsive() {
+    menu.open = toc.open = !mobile.matches;
+    schedule();
+  }
+  for (const [nav, disclosure] of [[primary,menu],[context,toc]]) {
+    nav.addEventListener('click', e => {
+      const link = e.target.closest('a');
+      if (!link) return;
+      if (mobile.matches) disclosure.open = false;
+      schedule();
+    });
+    disclosure.addEventListener('toggle', schedule);
+    disclosure.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobile.matches && disclosure.open) {
+        disclosure.open = false;
+        disclosure.querySelector('summary').focus();
+      }
     });
   }
-  function reset(){search.value='';track.value='all';verification.value='all';savedOnly.checked=false;filter();}
-  search.addEventListener('input',filter);
-  track.addEventListener('change',filter);
-  verification.addEventListener('change',filter);
-  savedOnly.addEventListener('change',filter);
-  document.querySelector('#reset').addEventListener('click',()=>{reset();search.focus();});
-  function revealHash(){
-    const id=decodeURIComponent(location.hash.slice(1));
-    const card=cards.find(c=>c.id===id);
-    if(!card)return;
-    reset();
-    card.querySelector('details').open=true;
-    card.scrollIntoView({block:'start'});
-  }
-  window.addEventListener('hashchange',revealHash);
-  if(!persistent)document.querySelector('#save-note').textContent='Browser storage is unavailable. Saved roles will last for this visit only.';
-  document.querySelector('#filters').hidden=false;
-  filter();revealHash();
-})();
-
-
-(() => {
- const button=document.querySelector('.menu-toggle'), nav=document.querySelector('#research-nav');
- if(!button||!nav)return;
- const mobile=window.matchMedia('(max-width:760px)');
- function setOpen(open){button.setAttribute('aria-expanded',String(open));nav.hidden=mobile.matches&&!open;}
- function sync(){button.hidden=!mobile.matches;setOpen(false);}
- button.addEventListener('click',()=>setOpen(button.getAttribute('aria-expanded')!=='true'));
- nav.addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a')){setOpen(false);const target=document.getElementById(e.target.closest('a').hash.slice(1));if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&button.getAttribute('aria-expanded')==='true'){setOpen(false);button.focus();}});
- mobile.addEventListener('change',sync);sync();
+  mobile.addEventListener('change', responsive);
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  addEventListener('hashchange', schedule);
+  document.addEventListener('toggle', schedule, true);
+  responsive();
+  update();
 })();

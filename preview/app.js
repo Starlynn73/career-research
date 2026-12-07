@@ -25,6 +25,7 @@
     }
     document.querySelector('#count').textContent=count+' of '+cards.length+' roles shown / '+saved.size+' saved';
     document.querySelector('#intern-empty').hidden=interns!==0;
+    for(const group of document.querySelectorAll('[data-intern-group]'))group.hidden=![...group.querySelectorAll('.role-card')].some(card=>!card.hidden);
     document.querySelector('#full-empty').hidden=full!==0;
   }
   function updateButton(button){

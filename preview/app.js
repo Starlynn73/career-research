@@ -4,7 +4,7 @@
   const track=document.querySelector('#track');
   const verification=document.querySelector('#verification');
   const savedOnly=document.querySelector('#savedOnly');
-  const key='career-fieldnotes-saved';
+  const key='career-research-preview-saved-v1';
   const validIds=new Set(cards.map(c=>c.dataset.id));
   let saved=new Set(), persistent=true;
   try {
@@ -68,3 +68,15 @@
   filter();revealHash();
 })();
 
+
+(() => {
+ const button=document.querySelector('.menu-toggle'), nav=document.querySelector('#research-nav');
+ if(!button||!nav)return;
+ const mobile=window.matchMedia('(max-width:760px)');
+ function setOpen(open){button.setAttribute('aria-expanded',String(open));nav.hidden=mobile.matches&&!open;}
+ function sync(){button.hidden=!mobile.matches;setOpen(false);}
+ button.addEventListener('click',()=>setOpen(button.getAttribute('aria-expanded')!=='true'));
+ nav.addEventListener('click',e=>{if(mobile.matches&&e.target.closest('a')){setOpen(false);const target=document.getElementById(e.target.closest('a').hash.slice(1));if(target){target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&button.getAttribute('aria-expanded')==='true'){setOpen(false);button.focus();}});
+ mobile.addEventListener('change',sync);sync();
+})();

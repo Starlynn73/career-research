@@ -121,3 +121,8 @@ html{scroll-padding-top:185px}
 
 /* Keep rails within the research layout, ending before the footer. */
 @media(min-width:1051px){.journal-paged .journal-left,.journal-paged .journal-right{position:sticky;top:95px;left:auto;right:auto;width:auto;align-self:start;margin-top:20px;max-height:calc(100dvh - 115px)}.journal-paged .journal-layout{align-items:start}.journal-paged .research-footer{position:relative;z-index:26}}
+
+/* Footer must paint above every navigation rail at all viewport sizes. */
+.journal-paged .journal-layout{position:relative;isolation:isolate;z-index:0;overflow:clip;overflow-clip-margin:0px}
+.journal-paged .research-footer{position:relative;isolation:isolate;z-index:50;width:100%;clear:both;background:#233B4D;opacity:1}
+.journal-paged .journal-left,.journal-paged .journal-right{z-index:2}

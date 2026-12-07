@@ -1,46 +1,93 @@
-# Career Fieldnotes / Derline Cosmeus
+# Career Research
 
-A research website comparing forward deployed engineering (FDE) and cybersecurity careers for a Business Information Systems student at NJIT.
+**Forward Deployed Engineering & Cybersecurity | Derline Cosmeus**
 
-- [Live research website](https://starlynn73.github.io/career-research/)
-- [Personal portfolio](https://starlynn73.github.io/personal-portfolio/)
-- [Career paths](https://starlynn73.github.io/career-research/#paths)
-- [Internships](https://starlynn73.github.io/career-research/#internships)
-- [Full-time benchmarks](https://starlynn73.github.io/career-research/#fulltime)
-- [Side-by-side comparison](https://starlynn73.github.io/career-research/#comparison)
-- [Skills and preparation](https://starlynn73.github.io/career-research/#skills)
-- [Dated source log](https://starlynn73.github.io/career-research/#sources)
-- [Suggest a correction](https://github.com/Starlynn73/career-research/issues/new?template=research-feedback.md)
+[View the Career Research Website](https://starlynn73.github.io/career-research/)
 
-## Scope and evidence
+## Project Overview
 
-Reviewed December 2, 2026. Six internship examples and two full-time preparation benchmarks. The full-time hiring dates do not match a May 2028 graduation. Individual degree acceptance and eligibility remain employer decisions.
+I'm a Business Information Systems student at the New Jersey Institute of Technology (NJIT) exploring career opportunities in technology. This website documents my research into Forward Deployed Engineering (FDE) and Cybersecurity, two fields that interest me for different reasons.
 
-Every role includes responsibilities, required and preferred qualifications, schedule, location, published compensation, deadline information, coding expectations, an assessment and a source reference. Readable application forms are distinguished from employer-indexed descriptions. Application submissions were not tested. This is a manually maintained snapshot, not a live job feed.
+My goal was to understand what professionals do in these roles, what employers expect from applicants, and how I can use my education and future projects to prepare for opportunities in either field.
 
-## Files and maintenance
+## Research Objectives
 
-| File | Role |
-| --- | --- |
-| index.html | Complete static website, including all job cards and source rows |
-| style.css | Responsive styles aligned with the personal portfolio |
-| roles.json | Structured job research and verification notes |
-| build.mjs | Regenerates role and source blocks in index.html from roles.json |
-| app.js | Optional search, filters and browser-local saved roles |
-| docs/archive-2026-11-12.md | Prior snapshot retained as historical research |
-| .github/ISSUE_TEMPLATE/research-feedback.md | Peer feedback and source corrections |
+The research focuses on:
 
-After changing roles.json, run `node build.mjs`. The generated index.html is committed so visitors can read all research without JavaScript. There are no runtime dependencies or external data requests.
+- Understanding the responsibilities and work environments associated with both career paths.
+- Comparing internship opportunities and full-time career expectations.
+- Identifying required and preferred technical and professional skills.
+- Exploring how a Business Information Systems background connects to each field.
+- Developing a practical direction for continued learning without assuming that I already meet every employer requirement.
 
-Preview locally with `python -m http.server 8000`, then open http://127.0.0.1:8000. GitHub Pages publishes the repository root.
+## Research Methodology and Findings
 
-## Privacy and accessibility
+I reviewed eight positions from seven employers: six internships and two full-time entry-level benchmarks. The research snapshot is dated **December 2, 2026**.
 
-No analytics, contact form or login. Only saved role IDs are stored in the visitor's browser. Storage failures fall back to the current visit. Section links, native disclosure controls, visible keyboard focus, a skip link, readable text and responsive layouts support navigation. Browser visual review and real peer retesting have not yet been completed.
+For each position, I examined responsibilities, qualifications, technical expectations, location, work arrangements, compensation, application timing, and source accessibility. I then compared the findings across the two career paths.
 
-## AI and reference use
+**Forward Deployed Engineering:** The researched positions emphasize programming, software development, problem-solving, and collaboration with customers or other stakeholders to deliver technical solutions.
 
-AI assisted with research discovery, summaries, code and checks. Employer facts are sourced; assessments and exercises are labeled. 
+**Cybersecurity:** The positions cover areas such as security monitoring, risk assessment, system protection, vulnerability management, and technical documentation.
 
-Learning exercises are proposed work, not completed projects or claims of professional skill. Older leads whose full descriptions could not be rechecked remain outside the refreshed eight-card sample.
+**Shared findings:** Both fields require analytical thinking, communication, technical knowledge, and the ability to solve practical problems. They differ in how that knowledge is applied and in the technical preparation employers emphasize.
 
+These findings reflect the selected employer descriptions, not the entire job market. The full-time examples are included for career planning and do not establish personal eligibility.
+
+## Website Features
+
+The website is organized into eight sections:
+
+1. **Research Overview** — Purpose, scope, and research background.
+2. **Career Paths** — Responsibilities, skills, and differences between FDE and Cybersecurity.
+3. **Internships** — Six researched opportunities with qualifications and source information.
+4. **Full-Time Opportunities** — Two positions used as future career benchmarks.
+5. **Career Comparison** — A side-by-side evaluation of the career paths.
+6. **Skills & Preparation** — Technical and professional skills, learning resources, and proposed preparation activities.
+7. **Career Direction** — Personal reflection on continued education and career exploration.
+8. **Sources & Documentation** — Employer references, research methods, limitations, and project records.
+
+The site includes search and filtering tools, saved-role functionality using browser-local storage, direct source links, and responsive navigation. The role information is included in the HTML so visitors can read the research without JavaScript.
+
+The redesigned interface uses an editorial layout with ink blue, slate blue, bronze, and ivory tones. Its purpose is to make the research easier to follow while keeping the evidence accessible.
+
+## Technologies Used
+
+- **HTML5 and CSS3** — Website structure, responsive layouts, and visual design.
+- **JavaScript** — Search, filtering, navigation behavior, and saved roles.
+- **JSON** — Structured job and source information.
+- **Node.js** — Build script for generating research entries from the structured data.
+- **Git and GitHub** — Version control, documentation, and development history.
+- **GitHub Pages** — Website publication.
+
+## Sources and Project Documentation
+
+The research is based primarily on employer job descriptions. The source directory records which descriptions were directly accessible and which relied on employer-indexed information.
+
+**Research records**
+- [Employer sources and verification notes](https://starlynn73.github.io/career-research/#sources)
+- [Structured research data — roles.json](roles.json)
+- [Research archive — November 12, 2026](docs/archive-2026-11-12.md)
+
+**Website and assignment evidence**
+- [Website source — index.html](index.html)
+- [Research build script — build.mjs](build.mjs)
+- [Development history](https://github.com/Starlynn73/career-research/commits/main/)
+- [Peer feedback and research corrections](https://github.com/Starlynn73/career-research/issues)
+- [Research feedback issue template](.github/ISSUE_TEMPLATE/research-feedback.md)
+
+The website also provides learning resources from MDN, Python documentation, Cisco Networking Academy, PortSwigger Web Security Academy, and Microsoft Learn.
+
+## AI Assistance and Verification
+
+AI assisted with research discovery, information organization, writing revisions, website development, and code checks. I directed the research focus, reviewed the content, and made the final design and presentation decisions.
+
+Employer information is linked to its original source where available. Research observations, career reflections, and proposed learning activities are distinguished from documented employer requirements.
+
+The December 2, 2026 review is a dated snapshot, not a live job feed. Job availability, qualifications, and application deadlines may change. Application submissions were not tested, and current openings have not been independently reconfirmed.
+
+Source-level and code checks were performed during development. Final browser testing, accessibility review, and peer feedback have not yet been verified as complete.
+
+---
+
+*Originally developed for IS117 at NJIT.*

@@ -55,16 +55,17 @@
     if (active) mark(context,active.id);
   }
   function schedule() { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }
-  function route() {
-    let id; try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ''; }
+  function route(hash = location.hash) {
+    let id; try { id = decodeURIComponent(hash.slice(1)); } catch { id = ''; }
     const target = document.getElementById(id);
-    const group = groupFor(target);
+    const group = groups.find(g => g.id === id) || groupFor(target);
     const changed = current !== group;
     show(group);
     if (mobile.matches) { menu.open = false; toc.open = false; }
+    mark(context, group.entries.some(([key]) => key === id) ? id : group.entries[0][0]);
     requestAnimationFrame(() => {
-      if (!target || id === 'main' || (changed && id === group.id)) window.scrollTo({top:0,behavior:'instant'});
-      else { const disclosure = target.closest('details'); if(disclosure) disclosure.open = true; target.scrollIntoView({block:'start',behavior:'instant'}); }
+      if (!target || id === 'main' || (changed && id === group.id)) window.scrollTo({top:0,behavior:'auto'});
+      else { const disclosure = target.closest('details'); if(disclosure) disclosure.open = true; target.scrollIntoView({block:'start',behavior:'auto'}); }
       schedule();
     });
   }
@@ -72,7 +73,9 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    if (a.hash === location.hash) { e.preventDefault(); route(); }
+    e.preventDefault();
+    if (a.hash !== location.hash) history.pushState(null,'',a.hash);
+    route(a.hash);
   });
   for (const d of [menu,toc]) {
     d.addEventListener('toggle',schedule);
@@ -81,7 +84,8 @@
   mobile.addEventListener('change',responsive);
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',schedule);
-  addEventListener('hashchange',route);
+  addEventListener('hashchange',()=>route());
+  addEventListener('popstate',()=>route());
   document.addEventListener('toggle',schedule,true);
   responsive(); route();
 })();

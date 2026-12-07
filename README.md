@@ -40,7 +40,7 @@ No analytics, contact form or login. Only saved role IDs are stored in the visit
 
 ## AI and reference use
 
-AI assisted with research discovery, summaries, code and checks. Employer facts are sourced; assessments and exercises are labeled. Rachel's research site was reviewed for broad organizational categories only. This site's copy, data organization and implementation were developed independently.
+AI assisted with research discovery, summaries, code and checks. Employer facts are sourced; assessments and exercises are labeled. 
 
 Learning exercises are proposed work, not completed projects or claims of professional skill. Older leads whose full descriptions could not be rechecked remain outside the refreshed eight-card sample.
 

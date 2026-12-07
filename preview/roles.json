@@ -202,17 +202,31 @@
     "url": "https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728",
     "evidence": "Employer-indexed description; direct page unavailable. Live application acceptance unconfirmed.",
     "tasks": [
-      "Design and ship customer-specific applications.",
-      "Work with data and AI workflows.",
-      "Own stakeholder relationships."
+      "Design, develop, and deliver software applications based on customer needs.",
+      "Work with data and AI-powered workflows.",
+      "Collaborate with customers and technical teams.",
+      "Manage stakeholder relationships throughout the development process.",
+      "Translate organizational challenges into practical technical solutions."
     ],
-    "required": "Engineering degree, programming proficiency and the stated graduation window.",
-    "preferred": "Technical fields listed include CS, engineering, mathematics, physics and data science.",
-    "eligibility": "May 2028 does not match this hiring window. Travel expectations vary, potentially 25–50%.",
+    "required": "Engineering degree background; proficiency in a programming language; graduation within the employer's specified recruitment window.",
+    "preferred": "The reviewed description identifies technical academic backgrounds such as computer science, engineering, mathematics, physics, and data science. A separate preferred-qualification list was not confirmed.",
+    "eligibility": "The reviewed position targets candidates graduating in December 2026 or spring 2027. A May 2028 graduation falls outside this recruitment window. Travel expectations may vary between 25% and 50%. The position emphasizes in-person collaboration, with hybrid arrangements potentially varying by team. Security clearance requirements were not stated in the reviewed description.",
     "deadline": "Not stated in reviewed description.",
     "coding": "Strong programming ability.",
-    "fit": "Use as a career benchmark and look for a later graduate intake.",
-    "support": "FDE graduate work and hiring-window mismatch."
+    "fit": "This position demonstrates that Forward Deployed Engineering requires a combination of technical development and business problem-solving. Although understanding organizational needs is important, strong programming skills and the ability to deliver working software remain central employer expectations.",
+    "support": "FDE graduate work and hiring-window mismatch.",
+    "overview": "Palantir's Forward Deployed Software Engineer position focuses on developing technical solutions that address customer-specific challenges. The role combines software engineering, data integration, AI technologies, and collaboration with organizations to improve their operations and decision-making processes.",
+    "skills": "Technical skills include programming, software development, data integration, and working with AI technologies. Professional skills include communication, collaboration, analytical thinking, and understanding customer requirements.",
+    "education": "The position is intended for new graduates with a relevant technical education and strong programming skills. A specific minimum number of years of professional experience was not stated in the available research. Acceptance of a Business Information Systems degree requires employer confirmation.",
+    "preparation": [
+      "Strengthening programming and software development skills.",
+      "Developing applications that address practical business problems.",
+      "Practicing database and API integration.",
+      "Building experience with data analysis and AI workflows.",
+      "Documenting technical decisions and communicating project outcomes.",
+      "Researching future graduate recruitment opportunities that align with the expected graduation date."
+    ],
+    "reviewed": "2026-12-02"
   },
   {
     "id": "anduril",
@@ -230,16 +244,31 @@
     "url": "https://job-boards.greenhouse.io/andurilindustries/jobs/5270839007",
     "evidence": "Employer description and application form were readable.",
     "tasks": [
-      "Harden Windows/Linux systems.",
-      "Secure cloud environments.",
-      "Automate settings and document scan findings."
+      "Strengthen security configurations for Windows and Linux systems.",
+      "Support the protection of cloud environments.",
+      "Review and document security scan findings.",
+      "Automate security configurations and related processes.",
+      "Assist with identifying and addressing system vulnerabilities."
     ],
-    "required": "Relevant degree in progress or recently completed; U.S. Person; ability to start full-time in 2027. Clearance eligibility may depend on program.",
-    "preferred": "Command line, networking, scripting, cloud exposure and home-lab experience.",
-    "eligibility": "May 2028 graduation does not establish availability for this 2027 start.",
+    "required": "A relevant degree in progress or recently completed; ability to begin full-time employment in 2027; meet the employer's U.S. Person requirement; meet applicable security clearance eligibility requirements where required by the assigned program.",
+    "preferred": "Familiarity with command-line tools; knowledge of computer networking; experience with scripting or automation; exposure to cloud technologies; practical experience through personal technology projects or home labs.",
+    "eligibility": "Candidates must meet the stated U.S. Person requirement and be available to begin full-time employment in 2027. Security clearance eligibility may depend on the assigned program. A May 2028 graduation does not establish availability for the required 2027 start date. Meeting the academic requirements does not automatically establish eligibility for employment or a security clearance. Remote or hybrid work arrangements were not stated in the reviewed research.",
     "deadline": "Not stated.",
     "coding": "Scripting and configuration automation appear in the work.",
-    "fit": "A longer-term preparation benchmark for systems security.",
-    "support": "System hardening, scripting and full-time entry requirements."
+    "fit": "This position demonstrates the importance of understanding how computer systems operate and how they can be protected. It also highlights the value of practical experience with operating systems, networking, cloud environments, and security automation when preparing for a career in information security.",
+    "support": "System hardening, scripting and full-time entry requirements.",
+    "overview": "Anduril Industries' Information Security Engineer position focuses on protecting organizational systems, cloud environments, and technical infrastructure. The role involves identifying security weaknesses, strengthening system configurations, and supporting the protection of sensitive information.",
+    "skills": "Technical skills include operating system security, networking, system hardening, scripting, cloud security, and vulnerability assessment. Professional skills include analytical thinking, attention to detail, problem-solving, technical documentation, and communication.",
+    "education": "The position is designed for individuals completing or recently completing a relevant degree. The research emphasizes practical technical knowledge and exposure to security-related technologies. A specific minimum number of years of professional experience was not stated in the existing research record. Acceptance of a Business Information Systems degree requires employer confirmation.",
+    "preparation": [
+      "Developing familiarity with Windows and Linux operating systems.",
+      "Strengthening networking and information security fundamentals.",
+      "Learning scripting and security automation.",
+      "Exploring cloud security concepts.",
+      "Completing controlled cybersecurity labs involving vulnerability assessment and system hardening.",
+      "Documenting security findings and recommended improvements.",
+      "Reviewing eligibility requirements for future defense-industry opportunities."
+    ],
+    "reviewed": "2026-12-02"
   }
 ]

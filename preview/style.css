@@ -126,3 +126,26 @@ html{scroll-padding-top:185px}
 .journal-paged .journal-layout{position:relative;isolation:isolate;z-index:0;overflow:clip;overflow-clip-margin:0px}
 .journal-paged .research-footer{position:relative;isolation:isolate;z-index:50;width:100%;clear:both;background:#233B4D;opacity:1}
 .journal-paged .journal-left,.journal-paged .journal-right{z-index:2}
+
+/* Compact research journal: readable text, tighter rhythm, smaller navigation. */
+.journal-paged body{font-size:15px;line-height:1.5}
+.journal-paged .journal-header{min-height:64px;padding:8px 0}
+.journal-paged .journal-main{padding-bottom:16px}
+.journal-paged .journal-main .hero,.journal-paged .journal-main .section{padding:20px 0}
+.journal-paged .journal-main .hero h1{font-size:clamp(30px,3.3vw,44px);line-height:1.12;margin:8px 0}
+.journal-paged .journal-main h2{font-size:clamp(25px,2.6vw,36px);line-height:1.2;margin:10px 0}
+.journal-paged .journal-main h3{font-size:clamp(20px,2vw,26px);line-height:1.25;margin:12px 0}
+.journal-paged .journal-main p{margin-block:7px}
+.journal-paged .journal-main .intro{font-size:16px;line-height:1.5}
+.journal-paged .journal-main .role-card{padding:14px;margin-block:12px}
+.journal-paged .journal-main .role-card details dd{font-size:14px}
+.journal-paged .journal-main .career-topic,.journal-paged .journal-main details{margin-block:8px}
+.journal-paged .journal-main th,.journal-paged .journal-main td{padding:7px;font-size:13px}
+.journal-paged .journal-main .hero-scope{padding:10px}
+.journal-paged #research-nav,.journal-paged #context-nav{gap:2px;padding:6px 0}
+.journal-paged #research-nav a,.journal-paged #context-nav a{padding:6px 8px;font-size:12px;line-height:1.35}
+.journal-paged .journal-menu summary,.journal-paged .journal-toc summary{padding:8px 0;font-size:13px}
+.journal-paged .journal-layout{min-height:0;overflow:visible}
+.journal-paged .research-footer{margin-top:20px;padding:20px 0;z-index:50}
+@media(min-width:1051px){.journal-paged .journal-left,.journal-paged .journal-right{position:sticky;top:80px;margin-top:12px;max-height:calc(100dvh - 96px)}}
+@media(max-width:1050px){.journal-paged .journal-left,.journal-paged .journal-right{top:68px}}
